@@ -1,0 +1,333 @@
+/* =========================================================
+   MY STACK
+   ========================================================= */
+
+.skills-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.skills-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 80px;
+
+  margin-bottom: 80px;
+}
+
+.skills-header h2 {
+  margin: 0;
+
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 0.9;
+
+  letter-spacing: -0.04em;
+
+  font-weight: 500;
+}
+
+.skills-header p {
+  align-self: end;
+
+  max-width: 500px;
+
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   STACK CONTAINER
+   ========================================================= */
+
+.stack-container {
+  display: flex;
+  flex-direction: column;
+
+  gap: 55px;
+
+  width: 100%;
+}
+
+
+/* =========================================================
+   STACK CATEGORY
+   ========================================================= */
+
+.stack-group {
+  display: grid;
+
+  grid-template-columns: 220px 1fr;
+
+  gap: 100px;
+
+  align-items: start;
+}
+
+
+/* Large category title */
+
+.stack-group-title {
+  padding-top: 4px;
+
+  font-family: 'Instrument Sans', sans-serif;
+
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+
+  line-height: 1;
+
+  letter-spacing: -0.035em;
+
+  font-weight: 500;
+
+  color: var(--text);
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.stack-group:hover .stack-group-title {
+  transform: translateX(6px);
+}
+
+
+/* =========================================================
+   TECHNOLOGY GRID
+   ========================================================= */
+
+.stack-grid {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: flex-start;
+
+  gap: 28px 36px;
+}
+
+
+/* =========================================================
+   TECHNOLOGY ITEM
+   ========================================================= */
+
+.stack-card {
+  min-height: 110px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: 0;
+
+  background: transparent;
+
+  cursor: default;
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.stack-card:hover {
+  transform: translateY(-6px);
+
+  background: transparent;
+
+  border: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   TECHNOLOGY ICON
+   ========================================================= */
+
+.stack-icon-wrapper {
+  width: 68px;
+  height: 68px;
+
+  display: grid;
+
+  place-items: center;
+
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack-card:hover .stack-icon-wrapper {
+  transform:
+    translateY(-4px)
+    scale(1.12);
+}
+
+.stack-icon {
+  width: 58px;
+  height: 58px;
+
+  object-fit: contain;
+
+  transition:
+    filter 0.3s ease;
+}
+
+
+/* =========================================================
+   TECHNOLOGY NAME
+   ========================================================= */
+
+.stack-name {
+  margin-top: 14px;
+
+  color: var(--text);
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  line-height: 1.2;
+}
+
+
+/* =========================================================
+   SUBTLE TECHNOLOGY HOVER
+   ========================================================= */
+
+.stack-card:hover .stack-name {
+  color: var(--text);
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+[data-theme='dark'] .stack-icon {
+  filter: brightness(0.95);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .skills-header {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+    margin-bottom: 55px;
+  }
+
+  .skills-header h2 {
+    font-size: clamp(3rem, 15vw, 5rem);
+  }
+
+  .skills-header p {
+    font-size: 16px;
+  }
+
+
+  /* Stack */
+
+  .stack-container {
+    gap: 40px;
+  }
+
+
+  /* Categories */
+
+  .stack-group {
+    grid-template-columns: 1fr;
+
+    gap: 22px;
+  }
+
+  .stack-group-title {
+    padding-top: 0;
+
+    font-size: 2rem;
+  }
+
+
+  /* Technologies */
+
+  .stack-grid {
+    gap: 25px 30px;
+  }
+
+  .stack-card {
+    min-height: 95px;
+  }
+
+  .stack-icon-wrapper {
+    width: 58px;
+    height: 58px;
+  }
+
+  .stack-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .stack-name {
+    font-size: 13px;
+  }
+
+
+  /* Disable horizontal movement on mobile */
+
+  .stack-group:hover .stack-group-title {
+    transform: none;
+  }
+
+  .stack-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .stack-card:hover .stack-icon-wrapper {
+    transform: scale(1.05);
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .stack-card,
+  .stack-icon-wrapper,
+  .stack-group-title {
+    transition: none;
+  }
+
+  .stack-card:hover,
+  .stack-card:hover .stack-icon-wrapper,
+  .stack-group:hover .stack-group-title {
+    transform: none;
+  }
+}

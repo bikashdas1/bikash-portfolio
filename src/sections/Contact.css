@@ -1,0 +1,240 @@
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 60px;
+  margin-top: 70px;
+}
+
+.contact-heading h2 {
+  margin: 0;
+  font-size: clamp(4rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+}
+
+.contact-heading p {
+  margin: 35px 0 0;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Send message */
+
+.contact-message-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+
+  min-width: 230px;
+  padding: 18px 20px;
+
+  border: 1px solid var(--text);
+  border-radius: 999px;
+
+  background: var(--text);
+  color: var(--background);
+
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.35s cubic-bezier(.22, 1, .36, 1),
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.contact-message-button:hover {
+  transform: translateY(-5px);
+  background: transparent;
+  color: var(--text);
+}
+
+.contact-arrow {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.contact-message-button:hover .contact-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Bottom */
+
+.contact-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  margin-top: 120px;
+  padding-top: 25px;
+
+  border-top: 1px solid var(--border);
+}
+
+.contact-email {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  font-size: 14px;
+  color: var(--text);
+}
+
+.contact-meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+.contact-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-button {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--text);
+
+  text-decoration: none;
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  transition:
+    width 0.45s cubic-bezier(.22, 1, .36, 1),
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.social-button svg {
+  flex: 0 0 20px;
+
+  width: 20px;
+  height: 20px;
+
+  transition: transform 0.35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.social-button span {
+  margin-left: 9px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  opacity: 0;
+
+  transform: translateX(-8px);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.35s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Expand on hover */
+
+.social-button:hover {
+  width: 115px;
+
+  background: var(--text);
+  color: var(--background);
+
+  border-color: var(--text);
+
+  transform: translateY(-3px);
+}
+
+.social-button:hover svg {
+  transform: scale(1.05);
+}
+
+.social-button:hover span {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Individual widths */
+
+.social-button.github:hover {
+  width: 105px;
+}
+
+.social-button.linkedin:hover {
+  width: 115px;
+}
+
+.social-button.instagram:hover {
+  width: 120px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .contact-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 45px;
+    margin-top: 50px;
+  }
+
+  .contact-heading h2 {
+    font-size: clamp(3.5rem, 15vw, 5.5rem);
+  }
+
+  .contact-heading p {
+    margin-top: 25px;
+    font-size: 15px;
+  }
+
+  .contact-message-button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .contact-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 35px;
+    margin-top: 80px;
+  }
+
+  .contact-socials {
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .contact-socials {
+    gap: 8px;
+  }
+
+  .social-button {
+    width: 44px;
+    height: 44px;
+  }
+}

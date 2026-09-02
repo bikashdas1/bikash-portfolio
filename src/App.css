@@ -3,8 +3,14 @@
 }
 
 main {
-  width: min(1100px, 90%);
+  position: relative;
+
+  width: min(1250px, 92%);
   margin: 0 auto;
+
+  background: transparent;
+
+  z-index: 1;
 }
 
 section {
@@ -17,17 +23,31 @@ section {
 }
 
 .section-content {
-  opacity: 0;
-  transform: translateY(60px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: none;
+  will-change: transform, opacity;
 }
 
-.section-content.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.hero-text,
+.terminal,
+.section-content,
+.experience-item,
+.project-card,
+.skill-group {
+  will-change: transform, opacity;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text,
+  .terminal,
+  .section-content,
+  .experience-item,
+  .project-card,
+  .skill-group {
+    will-change: auto;
+  }
+}
+
 
 #hero {
   position: relative;
@@ -42,15 +62,6 @@ section {
 
 }
 
-[data-theme='dark'] #hero {
-  background:
-    linear-gradient(
-      180deg,
-      #171713 0%,
-      #11110e 45%,
-      #0b0b0b 100%
-    );
-}
 
 .hero-button {
   display: inline-block;
@@ -288,93 +299,772 @@ section {
   font-size: inherit;
 }
 
+/* =========================================================
+   NAVBAR
+   ========================================================= */
 
 .navbar {
   position: fixed;
-
   top: 20px;
   left: 50%;
 
-  transform: translateX(-50%);
-
-  width: min(1000px, calc(100% - 40px));
+  height: 58px;
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  padding: 14px 20px;
-
-  background: rgba(255, 255, 255, 0.8);
-
-  backdrop-filter: blur(12px);
-
-  border: 1px solid rgba(0, 0, 0, 0.08);
-
-  border-radius: 14px;
 
   z-index: 1000;
 
+  transform: translateX(-50%);
+
   background: var(--navbar-background);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid var(--border);
+  color: var(--navbar-text);
+
+  box-shadow:
+    0 10px 35px rgba(40, 25, 60, 0.08);
+
+  overflow: visible;
 
   transition:
+    width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.65s ease,
     background-color 0.5s ease,
-    border-color 0.5s ease,
-    color 0.5s ease;
+    border-color 0.5s ease;
 }
 
-.navbar-logo {
-  display: inline-block;
 
-  width: 80px;
+/* =========================================================
+   EXPANDED
+   ========================================================= */
+.navbar-is-expanded {
+  width: min(1120px, calc(100% - 40px));
+  padding: 10px 12px;
+  border-radius: 16px;
 
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-
-  text-decoration: none;
-  color: var(--navbar-text);
-
-  white-space: nowrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
 }
 
-.navbar-links {
+
+/* =========================================================
+   COMPACT
+   ========================================================= */
+
+.navbar-is-compact {
+  width: 320px;
+
+  width: 320px;
+  padding: 7px 12px;
+  border-radius: 999px;
   display: flex;
-  gap: 24px;
-}
-
-.navbar-links a {
-  text-decoration: none;
-  color: inherit;
-
-  font-size: 14px;
-
-  transition: opacity 0.2s ease;
-  color: var(--navbar-text);
-}
-
-.navbar-links a:hover {
-  opacity: 0.5;
-}
-
-.navbar-contact {
-  text-decoration: none;
-
-  padding: 8px 14px;
-
-  background: black;
-  color: white;
-
-  border-radius: 8px;
-
-  font-size: 14px;
-}
-
-.navbar-actions {
-  display: flex;
+  justify-content: center;
   align-items: center;
   gap: 12px;
+
+  box-shadow:
+    0 12px 40px rgba(40, 25, 60, 0.16);
 }
+
+
+/* =========================================================
+   NAVBAR CONTENT
+   ========================================================= */
+
+.navbar-mark {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--navbar-text);
+
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+
+  justify-self: start;
+  cursor: pointer;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.navbar-mark:hover {
+  background: var(--surface);
+  transform: scale(1.05);
+}
+
+
+/* Hide BD smoothly */
+
+.navbar-is-compact .navbar-mark {
+  width: 0;
+  margin: 0;
+  padding: 0;
+
+  opacity: 0;
+  transform: scale(0.7);
+
+  pointer-events: none;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+.navbar-links {
+ justify-self: center;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  gap: 4px;
+
+  transition:
+    gap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-is-compact .navbar-links {
+  gap: 2px;
+}
+
+
+.navbar-link {
+  position: relative;
+
+  width: auto;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 12px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--navbar-text);
+
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+.navbar-link:hover {
+  background: var(--surface);
+}
+
+
+/* =========================================================
+   ICON
+   ========================================================= */
+
+.navbar-icon {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 15px;
+  line-height: 1;
+
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.navbar-link:hover .navbar-icon {
+  transform: translateY(-1px) scale(1.08);
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.navbar-label {
+  white-space: nowrap;
+
+  opacity: 1;
+
+  transform: translateX(0);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================================================
+   COMPACT LINKS
+   ========================================================= */
+
+.navbar-is-compact .navbar-link {
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  gap: 0;
+
+  border-radius: 50%;
+}
+
+
+/*
+   Important:
+   The label is NOT removed.
+   It becomes a tooltip.
+*/
+
+.navbar-is-compact .navbar-label {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  left: 50%;
+
+  padding: 6px 9px;
+
+  border-radius: 7px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+
+  color: var(--text);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translate(-50%, -5px)
+    scale(0.94);
+
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+
+/* THIS is what was missing */
+
+.navbar-is-compact .navbar-link:hover .navbar-label {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0)
+    scale(1);
+}
+
+
+/* =========================================================
+   ACTIVE LINK
+   ========================================================= */
+
+.navbar-link-active {
+  background: var(--surface);
+}
+
+.navbar-link-active::after {
+  content: '';
+
+  position: absolute;
+
+  bottom: 4px;
+  left: 50%;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+
+  transform: translateX(-50%);
+}
+
+
+/* Compact active state */
+
+.navbar-is-compact .navbar-link-active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.navbar-is-compact .navbar-link-active::after {
+  display: none;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.navbar-actions {
+  justify-self: end;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  gap: 7px;
+
+  transition:
+    gap 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-is-compact .navbar-actions {
+  gap: 3px;
+}
+
+
+/* =========================================================
+   THEME BUTTON
+   ========================================================= */
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--navbar-text);
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface);
+  transform: rotate(15deg);
+}
+
+
+/* =========================================================
+   LET'S TALK
+   ========================================================= */
+
+.navbar-contact {
+  height: 36px;
+
+  padding: 0 14px;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 9px;
+
+  background: var(--accent);
+  color: var(--accent-text);
+
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s ease,
+    transform 0.25s ease;
+}
+
+.navbar-contact:hover {
+  transform: translateY(-1px);
+}
+
+
+/* Compact contact button */
+
+.navbar-is-compact .navbar-contact {
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  font-size: 0;
+}
+
+.navbar-is-compact .navbar-contact::before {
+  content: '@';
+
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    height: 52px;
+  }
+
+  .navbar-is-expanded {
+    width: calc(100% - 24px);
+    padding: 7px;
+    border-radius: 999px;
+  }
+
+  .navbar-is-expanded .navbar-mark {
+    display: none;
+  }
+
+  .navbar-is-expanded .navbar-label {
+    display: none;
+  }
+
+  .navbar-is-expanded .navbar-link {
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border-radius: 50%;
+  }
+
+  .navbar-is-expanded .navbar-links {
+    gap: 2px;
+  }
+
+  .navbar-is-expanded .navbar-contact {
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    font-size: 0;
+  }
+
+  .navbar-is-expanded .navbar-contact::before {
+    content: '@';
+
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+
+  .navbar-is-expanded .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-is-compact {
+    width: min(320px, calc(100% - 24px));
+  }
+}
+
+
+/* =========================
+   Theme Toggle
+   ========================= */
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: var(--navbar-text);
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface);
+  transform: rotate(15deg);
+}
+
+
+/* =========================
+   Let's Talk
+   ========================= */
+
+.navbar-contact {
+  height: 36px;
+
+  padding: 0 14px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: var(--accent);
+  color: var(--accent-text);
+
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.navbar-contact:hover {
+  transform: translateY(-1px);
+}
+
+
+/* =========================
+   Compact Navigation
+   ========================= */
+
+.navbar-compact .navbar-mark {
+  display: none;
+}
+
+.navbar-compact .navbar-links {
+  gap: 2px;
+}
+
+.navbar-compact .navbar-link {
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.navbar-compact .navbar-label {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  left: 50%;
+
+  padding: 6px 9px;
+
+  border-radius: 7px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+
+  color: var(--text);
+
+  font-size: 11px;
+
+  white-space: nowrap;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translate(-50%, -4px)
+    scale(0.95);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar-compact .navbar-link:hover .navbar-label {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0)
+    scale(1);
+}
+
+.navbar-compact .navbar-link-active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.navbar-compact .navbar-link-active::after {
+  display: none;
+}
+
+.navbar-compact .navbar-actions {
+  gap: 3px;
+}
+
+.navbar-compact .navbar-contact {
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  font-size: 0;
+
+  position: relative;
+}
+
+.navbar-compact .navbar-contact::before {
+  content: '@';
+
+  font-family: 'Space Mono', monospace;
+
+  font-size: 13px;
+}
+
+.navbar-compact .theme-toggle {
+  width: 38px;
+  height: 38px;
+}
+
+.navbar-link,
+.navbar-mark,
+.navbar-contact,
+.theme-toggle {
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+
+  .navbar-expanded {
+    width: calc(100% - 24px);
+
+    padding: 7px;
+
+    border-radius: 999px;
+  }
+
+  .navbar-expanded .navbar-mark {
+    display: none;
+  }
+
+  .navbar-expanded .navbar-label {
+    display: none;
+  }
+
+  .navbar-expanded .navbar-link {
+    width: 36px;
+    padding: 0;
+
+    justify-content: center;
+
+    border-radius: 50%;
+  }
+
+  .navbar-expanded .navbar-links {
+    gap: 2px;
+  }
+
+  .navbar-expanded .navbar-contact {
+    width: 36px;
+    padding: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    font-size: 0;
+  }
+
+  .navbar-expanded .navbar-contact::before {
+    content: '@';
+
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+
+  .navbar-expanded .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-compact {
+    max-width: calc(100% - 24px);
+  }
+}
+
 
 .theme-toggle {
   width: 36px;
@@ -449,18 +1139,6 @@ main {
   .cursor-light {
     display: none;
   }
-}
-
-.scramble-text {
-  display: inline-block;
-
-  font-family: monospace;
-
-  letter-spacing: 0.08em;
-
-  white-space: nowrap;
-
-  font-variant-numeric: tabular-nums;
 }
 
 .scramble-random {
@@ -820,10 +1498,9 @@ main {
   transform: translate(4px, -4px);
 }
 
-
-/* =========================
-   Skills
-   ========================= */
+/* =========================================================
+   MY STACK
+   ========================================================= */
 
 .skills-content {
   display: flex;
@@ -831,61 +1508,40 @@ main {
   justify-content: center;
 }
 
+
+/* Header */
+
 .skills-header {
   display: grid;
   grid-template-columns: 1fr 1fr;
 
   gap: 80px;
 
-  margin-bottom: 60px;
+  margin-bottom: 70px;
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.skills-header h2 {
+  margin: 0;
 
-  gap: 40px 60px;
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 0.9;
+
+  letter-spacing: -0.04em;
+
+  font-weight: 500;
 }
 
-.skill-group {
-  padding-top: 20px;
+.skills-header p {
+  align-self: end;
 
-  border-top: 1px solid var(--border);
-}
+  max-width: 500px;
 
-.skill-group h3 {
-  margin: 0 0 20px;
-
-  font-size: 18px;
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 10px;
-}
-
-.skill-item {
-  padding: 8px 14px;
-
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  margin: 0;
 
   color: var(--text-muted);
 
-  font-size: 13px;
-
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.skill-item:hover {
-  color: var(--text);
-  border-color: var(--text);
-  transform: translateY(-2px);
+  font-size: 17px;
+  line-height: 1.8;
 }
 
 
@@ -1116,69 +1772,56 @@ main {
 
 .hero-name {
   display: block;
-
   width: 100%;
   height: 1em;
-
   margin: 0;
 
-  font-family: 'Bricolage Grotesque', sans-serif;
-
+  font-family: 'DM Serif Display', serif;
   font-size: clamp(4.5rem, 8vw, 8rem);
-
   line-height: 0.88;
-
-  letter-spacing: -0.055em;
-
-  font-weight: 800;
+  letter-spacing: -0.025em;
+  font-weight: 400;
 
   white-space: nowrap;
-
   color: var(--text);
-
   overflow: hidden;
 }
 
 .hero-name .scramble-text {
-
-  font-family: 'Bricolage Grotesque', sans-serif;
-  letter-spacing: inherit;
   display: block;
 
   width: 100%;
   height: 100%;
 
-  white-space: nowrap;
-
+  font-family: inherit;
   font-size: inherit;
   line-height: inherit;
-
-  /* Override the global scramble spacing */
   letter-spacing: inherit;
+
+  white-space: nowrap;
 }
+
+
 
 .hero-skills {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
 
-  gap: 9px;
+  gap: 12px;
 
-  margin: 14px 0 0;
+  margin: 16px 0 0;
 
   font-family: 'Space Mono', monospace;
-
-  font-size: 12px;
-
+  font-size: 25px;
   letter-spacing: 0.035em;
-
   text-transform: uppercase;
 
   color: var(--text-muted);
 }
 
 .hero-skills span {
-  opacity: 0.45;
+  opacity: 0.55;
 }
 
 @media (max-width: 768px) {
@@ -1191,10 +1834,8 @@ main {
   }
 
   .hero-skills {
-    gap: 7px;
-
-    font-size: 11px;
-
+    gap: 9px;
+    font-size: 13px;
     line-height: 1.8;
   }
 
@@ -1203,55 +1844,6 @@ main {
   }
 }
 
-
-/* =========================
-   Name Glitch Effect
-   ========================= */
-
-.scramble-text {
-  position: relative;
-  display: inline-block;
-
-  font-family: inherit;
-
-  white-space: nowrap;
-}
-
-/*
- * The pseudo-elements duplicate the name.
- * They only appear while the glitch is active.
- */
-
-.scramble-text.glitch::before,
-.scramble-text.glitch::after {
-  content: attr(data-text);
-
-  position: absolute;
-
-  top: 0;
-  left: 0;
-
-  width: 100%;
-  height: 100%;
-
-  pointer-events: none;
-}
-
-.scramble-text.glitch::before {
-  color: #ff1744;
-
-  clip-path: inset(0 0 55% 0);
-
-  transform: translateX(-3px);
-}
-
-.scramble-text.glitch::after {
-  color: #00e5ff;
-
-  clip-path: inset(45% 0 0 0);
-
-  transform: translateX(3px);
-}
 
 .glitch-1 {
   animation: glitch-rgb 220ms steps(2, end);
@@ -1434,20 +2026,6 @@ main {
   }
 }
 
-.scramble-text.glitch::after {
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 3px,
-      rgba(255, 255, 255, 0.12) 4px
-    );
-
-  mix-blend-mode: screen;
-
-  animation: glitch-scanlines 180ms steps(2, end);
-}
-
 @keyframes glitch-scanlines {
   0% {
     transform: translateX(3px);
@@ -1460,4 +2038,65 @@ main {
   100% {
     transform: translateX(3px);
   }
+}
+
+/* =========================
+   Matrix Glitch
+   ========================= */
+
+.scramble-text.glitch {
+  animation: matrix-glitch 420ms ease-out;
+}
+
+.scramble-text.glitch::before,
+.scramble-text.glitch::after {
+  opacity: 0.18;
+}
+
+.scramble-text.glitch::before {
+  clip-path: inset(25% 0 65% 0);
+  transform: translateX(-3px);
+}
+
+.scramble-text.glitch::after {
+  clip-path: inset(65% 0 20% 0);
+  transform: translateX(3px);
+}
+
+@keyframes matrix-glitch {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-2px);
+  }
+
+  50% {
+    transform: translateX(2px);
+  }
+
+  75% {
+    transform: translateX(-1px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+
+.scroll-particles {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  pointer-events: none;
+
+  z-index: 0;
+
+  opacity: 0.8;
 }

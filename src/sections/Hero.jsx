@@ -62,9 +62,7 @@ function Hero({ onNavigate }) {
             </h1>
 
             <p className="hero-skills">
-              Software Developer
-              <span>/</span>
-              Full Stack
+              Full Stack Developer
               <span>/</span>
               System Designer
             </p>

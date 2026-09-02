@@ -1,98 +1,70 @@
 import { useEffect, useState } from 'react'
 
-function ScrambleText({ text, duration = 2500 }) {
-  const [displayText, setDisplayText] = useState('')
+const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+function ScrambleText({ text, className = '' }) {
+  const [displayText, setDisplayText] = useState(text)
   const [isGlitching, setIsGlitching] = useState(false)
-  const [glitchType, setGlitchType] = useState(1)
 
-  // Existing scramble animation
   useEffect(() => {
-    const characters =
-      '!@#$%^&*()_+-=[]{}<>?/\\|~'
+    let frame
+    let timeout
 
-    let startTime
-    let animationFrame
+    const duration =1600
+    const startTime = performance.now()
 
-    function scramble() {
-      const elapsed = Date.now() - startTime
-      const progress = Math.min(elapsed / duration, 1)
+    setIsGlitching(true)
 
-      const resolvedCharacters = Math.floor(
-        progress * text.length
-      )
+    function animate(now) {
+      const progress = Math.min((now - startTime) / duration, 1)
 
-      let result = ''
+      const resolvedCount = Math.floor(progress * text.length)
 
-      for (let i = 0; i < text.length; i++) {
-        if (i < resolvedCharacters) {
-          result += text[i]
-        } else {
-          result +=
-            characters[
-              Math.floor(
-                Math.random() * characters.length
-              )
+      const result = text
+        .split('')
+        .map((char, index) => {
+          if (char === ' ') return ' '
+
+          // Resolve characters gradually
+          if (index < resolvedCount) {
+            return char
+          }
+
+          // Only scramble occasionally
+          if (Math.random() < 0.35) {
+            return characters[
+              Math.floor(Math.random() * characters.length)
             ]
-        }
-      }
+          }
+
+          return char
+        })
+        .join('')
 
       setDisplayText(result)
 
       if (progress < 1) {
-        animationFrame =
-          requestAnimationFrame(scramble)
+        frame = requestAnimationFrame(animate)
       } else {
         setDisplayText(text)
+
+        timeout = setTimeout(() => {
+          setIsGlitching(false)
+        }, 120)
       }
     }
 
-    startTime = Date.now()
-    scramble()
+    frame = requestAnimationFrame(animate)
 
     return () => {
-      cancelAnimationFrame(animationFrame)
-    }
-  }, [text, duration])
-
-  // Random glitch trigger
-  useEffect(() => {
-    let timeout
-    let endTimeout
-
-    function scheduleGlitch() {
-      const delay =
-        Math.random() * 5000 + 4000
-
-      timeout = setTimeout(() => {
-        setGlitchType(
-          Math.floor(Math.random() * 6) + 1
-        )
-
-        setIsGlitching(true)
-
-        endTimeout = setTimeout(() => {
-          setIsGlitching(false)
-        }, 180 + Math.random() * 220)
-
-        scheduleGlitch()
-      }, delay)
-    }
-
-    scheduleGlitch()
-
-    return () => {
+      cancelAnimationFrame(frame)
       clearTimeout(timeout)
-      clearTimeout(endTimeout)
     }
-  }, [])
+  }, [text])
 
   return (
     <span
-      className={`scramble-text ${
-        isGlitching
-          ? `glitch glitch-${glitchType}`
-          : ''
-      }`}
+      className={`scramble-text ${isGlitching ? 'glitch' : ''} ${className}`}
       data-text={displayText}
     >
       {displayText}

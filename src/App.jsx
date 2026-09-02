@@ -9,10 +9,16 @@ import Projects from './sections/Projects'
 import Skills from './sections/Skills'
 import Contact from './sections/Contact'
 import CursorLight from './components/CursorLight'
-import WandCursor from './components/WandCursor'
-import TopEasterEgg from './components/TopEasterEgg'
+import CursorDot from './components/CursorDot'
+import ScrollResistance from './components/ScrollResistance'
+import ScrollParticles from './components/ScrollParticles'
+
+import { useScrollAnimations } from './hooks/useScrollAnimations'
 
 function App() {
+  
+  useScrollAnimations()
+
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'light'
   })
@@ -39,9 +45,10 @@ function App() {
 
   return (
     <>
-    <TopEasterEgg />
+    <ScrollResistance />
+    <ScrollParticles />
     <CursorLight />
-    <WandCursor enabled={theme === 'dark'} />
+    <CursorDot />
     <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
       <main>
